@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>LLC Letter Maker</title>
+<style>
+:root{--ink:#1c2b33;--soft:#5b6b73;--line:#d3dbde;--bg:#eef2f2;--card:#fff;--brand:#0c5a5e;--brand-soft:#e2f0ef;--warn:#7a4b00;--warn-bg:#fff4dc;--bad:#9c2323;--bad-bg:#fdeceb;--ok:#1d6b3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Tahoma,Arial,sans-serif}
+header{background:var(--brand);color:#fff;padding:14px 24px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:600}
+header p{margin:0;opacity:.88;font-size:14px}
+header button{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff80}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);gap:20px;padding:20px 24px;max-width:1600px;margin:auto;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px;font-weight:600}
+h3{font-size:14px;margin:0;font-weight:600}
+.hint{color:var(--soft);font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 14px}
+.wide{grid-column:1/-1}
+label.f{display:block;font-size:13px;color:var(--soft)}
+label.f>span{display:block;margin-bottom:3px}
+input[type=text],input[type=date],select{width:100%;font:15px "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);padding:7px 9px;border:1px solid #aebabf;border-radius:5px;background:#fff;min-height:36px}
+input[data-ar]{direction:rtl;text-align:right}
+:focus-visible{outline:3px solid #58a9ab;outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:9px 11px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--brand)}
+.opt:has(input:checked){background:var(--brand-soft);border-color:var(--brand)}
+.opt input{margin:4px 0 0;accent-color:var(--brand);width:16px;height:16px;flex:none}
+.opt b{font-weight:600;display:block}
+.opt small[dir=rtl]{text-align:left}.opt small{color:var(--soft);display:block;line-height:1.35}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.row label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+.row input,.tick input{accent-color:var(--brand);width:16px;height:16px}
+.tick{display:inline-flex;gap:8px;align-items:center;cursor:pointer;align-self:end;min-height:36px}
+.person{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:12px 14px;margin-bottom:12px}
+.person .top{display:flex;gap:14px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.person .top button{margin-left:auto}
+.act{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.act i{font-style:normal;color:var(--soft);width:20px;text-align:right}
+.act input{flex:1;min-width:0}
+button{font:14px "Segoe UI",Tahoma,Arial,sans-serif;padding:7px 13px;border-radius:5px;border:1px solid #aebabf;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--brand)}
+button.main{background:var(--brand);border-color:var(--brand);color:#fff;font-size:16px;font-weight:600;padding:10px 20px}
+button.main:hover{background:#094648}
+button.link{border:0;background:none;color:var(--brand);text-decoration:underline;padding:4px 2px}
+button.link.del{color:var(--bad)}
+aside{position:sticky;top:16px}
+.msg{border-radius:6px;padding:10px 13px;margin-bottom:10px;font-size:14px}
+.msg ul{margin:4px 0 0;padding-left:20px}
+.msg.bad{background:var(--bad-bg);color:var(--bad)}.msg.warn{background:var(--warn-bg);color:var(--warn)}.msg.ok{background:#e5f4ea;color:var(--ok)}
+#paper{background:#fff;border:1px solid var(--line);border-radius:4px;padding:26px 30px;height:calc(100vh - 330px);min-height:360px;overflow:auto;font:15px/1.6 Arial,Tahoma,sans-serif}
+#paper p{margin:0 0 7px}#paper p.c{text-align:center}#paper p.li{padding-inline-start:20px}
+#paper table{border-collapse:collapse;width:100%;margin:8px 0 14px}#paper td{border:1px solid #777;padding:3px 7px;vertical-align:top;font-size:13px}#paper td p{margin:0}
+#paper table.sig td{border:0;padding:14px 4px 40px}
+#paper mark{background:#ffef7a;padding:0 2px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#file{color:var(--soft);font-size:13px;overflow-wrap:anywhere;flex:1;min-width:160px}
+details summary{cursor:pointer;font-weight:600;color:var(--brand)}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);padding:14px}aside{position:static}#paper{height:auto;max-height:70vh}}
+</style>
+</head>
+<body>
+<header><h1>LLC Letter Maker</h1><p>Runs on this computer only. Nothing you type is sent or saved.</p><button id="reset" type="button">Start a new letter</button></header>
+<main>
+<form id="form" autocomplete="off"></form>
+<aside>
+<section>
+<div class="bar"><button class="main" id="go" type="button">Download Word file</button><span id="file"></span></div>
+<div id="msgs" aria-live="polite"></div>
+<div id="paper" tabindex="0" aria-label="Letter preview"></div>
+</section>
+</aside>
+</main>
+<datalist id="nats"><option>إماراتي<option>هندي<option>باكستاني<option>بنغلاديشي<option>مصري<option>سوري<option>أردني<option>فلسطيني<option>لبناني<option>يمني<option>سوداني<option>عماني<option>سعودي<option>كويتي<option>بحريني<option>قطري<option>عراقي<option>إيراني<option>أفغاني<option>نيبالي<option>سريلانكي<option>فلبيني<option>صيني<option>تركي<option>مغربي<option>تونسي<option>جزائري<option>إثيوبي<option>بريطاني<option>أمريكي</datalist>
+<script>/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>
+'use strict';
+const L = globalThis.LLC, $ = s => document.querySelector(s);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fresh = () => { const s = L.blank(); s.date = today(); return s; };
+let S = fresh(), dirty = false;
+const h = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const get = p => p.split('.').reduce((o, k) => o == null ? o : o[k], S);
+const set = (p, v) => { const k = p.split('.'), l = k.pop(); k.reduce((o, q) => o[q], S)[l] = v; };
+
+const MODES = [['amend', 'Amend a company', 'Tick any mix of changes'], ['new', 'New company', 'Full contract'], ['toLLC', 'Single person → LLC', 'Add partners'], ['toSPC', 'LLC → single person', 'One owner remains'], ['cancel', 'Cancel a company', 'Cancellation contract'], ['old', 'Update old contract', 'Move to Law 32 of 2021'], ['poa', 'Power of attorney', 'Truck drivers']];
+const CH = [['name', 'Trade name', 'الاسم التجاري'], ['act', 'Activity', 'النشاط'], ['shares', 'Partners or shares', 'الشركاء والحصص'], ['mgr', 'Manager', 'المدير'], ['powers', 'Manager’s powers', 'حق الاقتراض والتسهيلات'], ['fy', 'Financial year', 'السنة المالية'], ['profit', 'Profit distribution', 'توزيع الأرباح']];
+const inp = (p, label, o = {}) => `<label class="f${o.wide ? ' wide' : ''}"><span>${label}</span><input type="${o.type || 'text'}" data-k="${p}" value="${h(get(p))}"${o.ar ? ' data-ar' : ''}${o.list ? ` list="${o.list}"` : ''}${o.ph ? ` placeholder="${h(o.ph)}"` : ''}${o.num ? ' inputmode="decimal"' : ''}></label>`;
+const sel = (p, label, opts) => `<label class="f"><span>${label}</span><select data-k="${p}">${opts.map(([v, t]) => `<option value="${h(v)}"${String(get(p)) === String(v) ? ' selected' : ''}>${h(t)}</option>`).join('')}</select></label>`;
+const chk = (p, label) => `<label class="tick"><input type="checkbox" data-k="${p}"${get(p) ? ' checked' : ''}>${label}</label>`;
+const radio = (p, opts) => opts.map(([v, t]) => `<label><input type="radio" name="${p}" data-k="${p}" value="${v}"${get(p) === v ? ' checked' : ''}>${t}</label>`).join('');
+const sec = (t, body, hint) => `<section><h2>${t}</h2>${body}${hint ? `<p class="hint">${hint}</p>` : ''}</section>`;
+
+function peopleCount() { if (S.mode === 'amend' && S.type === 'SPC') return S.am.shares ? 2 : 1; if ((S.mode === 'new' || S.mode === 'cancel') && S.type === 'SPC') return 1; return 0; }
+function person(i, fixed) {
+  const p = S.people[i], k = 'people.' + i + '.', spc = S.type === 'SPC', en = S.mode === 'new' && S.lang === 'en', arNeeded = !(en && !spc), biling = en && spc, comp = p.kind === 'company';
+  const title = S.mode === 'amend' && spc ? (i ? 'New owner' : 'Current owner') : fixed ? 'Owner' : S.mode === 'toLLC' && !i ? 'Current owner' : 'Partner ' + (i + 1);
+  let g = '';
+  if (arNeeded) g += inp(k + 'name', comp ? 'Company name (Arabic)' : 'Full name (Arabic)', { ar: 1 }) + inp(k + 'nat', comp ? 'Nationality for the table (Arabic)' : 'Nationality (Arabic)', { ar: 1, list: 'nats', ph: 'هندي' });
+  if (en) g += inp(k + 'nameEn', 'Full name (English)') + inp(k + 'natEn', 'Nationality (English)', { ph: 'Indian' });
+  if (comp) {
+    g += inp(k + 'place', 'Country registered in (Arabic)', { ar: 1 }) + inp(k + 'lic', 'Its licence number') + inp(k + 'rep', 'Who signs for it (Arabic)', { ar: 1 }) + sel(k + 'repBy', 'Signs as', [['poa', 'Holder of a power of attorney'], ['manager', 'Manager of that company']]);
+    if (p.repBy !== 'manager') g += inp(k + 'poa', 'Power of attorney number') + inp(k + 'poaFrom', 'Issued by (Arabic)', { ar: 1, ph: 'كاتب العدل' });
+  } else {
+    if (!biling) g += sel(k + 'idType', 'ID type', [['eid', 'Emirates ID'], ['passport', 'Passport']]);
+    g += inp(k + 'id', p.idType === 'passport' && !biling ? 'Passport number' : 'Emirates ID number', { ph: p.idType === 'passport' && !biling ? '' : '784-0000-0000000-0' });
+    if (biling) g += inp(k + 'pass', 'Passport number');
+  }
+  const amS = S.mode === 'amend' && !spc && S.am.shares;
+  if (amS || S.mode === 'toSPC') g += inp(k + 'before', 'Share % now (0 if new)', { num: 1 });
+  if (amS || S.mode === 'toLLC' || S.mode === 'old' || (S.mode === 'new' && !spc)) g += inp(k + 'after', amS || S.mode === 'toLLC' ? 'Share % after (0 if leaving)' : 'Share %', { num: 1 });
+  if (!spc && S.mode === 'amend' && S.am.profit || (S.profitDiff && ['new', 'old', 'toLLC'].includes(S.mode) && !(S.mode === 'new' && spc))) g += inp(k + 'profit', 'Profit %', { num: 1 });
+  if (!biling && !(S.mode === 'amend' && spc && S.am.shares && !i)) g += chk(k + 'mgr', S.mode === 'amend' && (S.am.mgr || S.am.shares) ? 'Manager after this change' : 'Is a manager');
+  return `<div class="person"><div class="top"><h3>${title}</h3><div class="row">${biling ? '' : radio(k + 'kind', [['person', 'Person'], ['company', 'Company']])}</div>${!fixed && S.people.length > 2 ? `<button type="button" class="link del" data-act="delP" data-i="${i}">Remove</button>` : ''}</div><div class="grid">${g}</div></div>`;
+}
+const listOf = (key, label, ar) => `<div>${label ? `<h3 style="margin:0 0 8px">${label}</h3>` : ''}${S[key].map((_, i) => `<div class="act"><i>${i + 1}.</i><input type="text" data-k="${key}.${i}" value="${h(S[key][i])}"${ar ? ' data-ar' : ''} aria-label="Activity ${i + 1}">${S[key].length > 1 ? `<button type="button" class="link del" data-act="delA" data-l="${key}" data-i="${i}">Remove</button>` : ''}</div>`).join('')}<button type="button" data-act="addA" data-l="${key}">Add activity</button></div>`;
+
+function render() {
+  const a = document.activeElement, fk = a && a.dataset ? a.dataset.k : null, fv = a && a.type === 'radio' ? a.value : null, spc = S.type === 'SPC', m = S.mode, A = S.am;
+  let o = sec('1. What do you need?', `<div class="opts">${MODES.map(([v, t, d]) => `<label class="opt"><input type="radio" name="mode" data-k="mode" value="${v}"${m === v ? ' checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>`);
+  if (['amend', 'new', 'cancel'].includes(m)) o += sec('2. Company type', `<div class="row">${radio('type', [['LLC', 'LLC (two or more partners)'], ['SPC', 'Single person LLC']])}</div>` + (m === 'new' ? `<div class="row" style="margin-top:12px">${radio('lang', [['ar', 'Arabic contract'], ['en', spc ? 'English + Arabic contract' : 'English contract']])}</div>` : ''));
+  if (m === 'amend') o += sec('3. What is changing? Tick everything that applies', `<div class="opts">${CH.filter(c => !(spc && c[0] === 'profit')).map(([k, t, d]) => `<label class="opt"><input type="checkbox" data-k="am.${k}"${A[k] ? ' checked' : ''}><span><b>${k === 'shares' && spc ? 'Owner' : t}</b><small lang="ar" dir="rtl">${k === 'shares' && spc ? 'المالك' : d}</small></span></label>`).join('')}</div>`, spc ? 'Adding a second owner? Choose “Single person → LLC” above.' : 'Changing partners or shares also restates the management and profit articles, as your past letters do.');
+  // company
+  const en = m === 'new' && S.lang === 'en'; let c = '';
+  if (!(en && !spc)) c += inp('co', m === 'amend' && A.name ? 'Current company name (Arabic, without ذ.م.م)' : 'Company name (Arabic, without ذ.م.م)', { ar: 1 });
+  if (en) c += inp('coEn', 'Company name (English, without LLC)');
+  if (m === 'amend' && A.name) c += inp('newName', 'New trade name (Arabic, without ذ.م.م)', { ar: 1 });
+  if (m === 'toLLC' || m === 'toSPC') c += inp('newName', 'New trade name, only if it changes (Arabic)', { ar: 1 });
+  if (!['new', 'old'].includes(m)) c += inp('lic', 'Fujairah licence number');
+  if (['amend', 'toLLC', 'toSPC', 'old'].includes(m)) c += inp('moa', 'Contract (MOA) number');
+  if (['amend', 'toSPC'].includes(m)) c += inp('moaDate', 'Contract date (optional)', { type: 'date' }) + inp('annex', 'Last amendment number (optional)') + inp('annexDate', 'Amendment date (optional)', { type: 'date' }) + sel('dateMode', 'Letter date', [['date', 'A set date'], ['notary', 'Date of attestation']]) + (S.dateMode === 'date' ? inp('date', 'Date of the letter', { type: 'date' }) : '');
+  if (spc && ['amend', 'new', 'cancel'].includes(m) || m === 'toSPC' ) c += sel('suffix', 'Ending of a single person name', [['ش.ش.و', 'ذ.م.م - ش.ش.و'], ['الشخص الواحد', 'ذ.م.م - الشخص الواحد']]);
+  o += sec('Company details', `<div class="grid">${c}</div>`);
+  // activities
+  if ((m === 'amend' && A.act) || ['new', 'toLLC', 'toSPC', 'old'].includes(m)) o += sec('Activities', (m === 'amend' ? `<div class="grid" style="margin-bottom:12px">${sel('actKind', 'What changes', [['add', 'Adding an activity'], ['remove', 'Removing an activity'], ['both', 'Adding and removing']])}</div>` : '') + (en && spc ? `<div class="grid">${listOf('acts', 'Arabic', 1)}${listOf('actsEn', 'English')}</div>` : en ? listOf('actsEn') : listOf('acts', '', 1)), m === 'amend' ? 'List every activity the company will have after the change, not only the new one.' : '');
+  if (m === 'poa') {
+    const q = S.poa;
+    o += sec('Who signs (partner and manager)', `<div class="grid">${inp('poa.name', 'Full name (Arabic)', { ar: 1 })}${inp('poa.nat', 'Nationality (Arabic)', { ar: 1, list: 'nats' })}${inp('poa.id', 'Emirates ID number', { ph: '784-0000-0000000-0' })}<div class="wide">${chk('poa.other', 'Also signs for another partner, by power of attorney')}</div>${q.other ? inp('poa.oName', 'Other partner’s name (Arabic)', { ar: 1 }) + inp('poa.oNat', 'Nationality (Arabic)', { ar: 1, list: 'nats' }) + inp('poa.oId', 'Emirates ID number', { ph: '784-0000-0000000-0' }) + inp('poa.oPoa', 'Power of attorney number') : ''}</div>`);
+    o += sec('Agents', q.agents.map((_, i) => `<div class="person"><div class="top"><h3>Agent ${i + 1}</h3>${q.agents.length > 1 ? `<button type="button" class="link del" data-act="delG" data-i="${i}">Remove</button>` : ''}</div><div class="grid">${inp(`poa.agents.${i}.name`, 'Full name (Arabic)', { ar: 1 })}${inp(`poa.agents.${i}.nat`, 'Nationality (Arabic)', { ar: 1, list: 'nats' })}${inp(`poa.agents.${i}.id`, 'Emirates ID number', { ph: '784-0000-0000000-0' })}</div></div>`).join('') + '<button type="button" data-act="addG">Add agent</button>');
+  } else {
+    const caps = (m === 'amend' && A.shares) || ['new', 'toLLC', 'toSPC', 'old'].includes(m);
+    if (caps) o += sec('Capital', `<div class="grid">${inp('cap', 'Capital in dirhams', { num: 1, ph: '100,000' })}${inp('sval', 'Value of one share', { num: 1, ph: '1,000' })}${spc && m !== 'toLLC' && m !== 'old' || m === 'toSPC' ? inp('capw', 'Capital in Arabic words (blank = automatic)', { ar: 1, ph: L.arWords(L.num(S.cap)) }) : ''}${en && spc ? inp('capwEn', 'Capital in English words (blank = automatic)', { ph: L.enWords(L.num(S.cap)) }) : ''}</div>`, m === 'amend' ? 'This covers shares changing hands. A rise or cut in capital is not in your past letters, so it is not covered.' : '');
+    const n = peopleCount(), fixed = !!n, cnt = n || S.people.length;
+    let b = ''; for (let i = 0; i < cnt; i++) b += person(i, fixed);
+    if (!fixed) b += S.people.length < 10 ? `<button type="button" data-act="addP">Add partner</button>` : '';
+    if (m === 'toSPC') b += `<div class="grid" style="margin-top:12px">${sel('owner', 'Who becomes the sole owner?', S.people.map((p, i) => [i, `Partner ${i + 1}${p.name ? ': ' + p.name : ''}`]))}</div>`;
+    if (!fixed && ['new', 'old', 'toLLC'].includes(m) || (m === 'amend' && !spc && A.shares && !A.profit)) b += `<div style="margin-top:8px">${chk('profitDiff', 'Profit is split differently from the shares')}</div>`;
+    o += sec(fixed ? (cnt > 1 ? 'Owners' : 'Owner') : 'Partners', b, m === 'amend' && A.shares && !spc ? 'List everyone: partners who stay, partners who leave (0% after) and new partners (0% now).' : m === 'toSPC' ? 'List every partner, and the new owner too if they are not a partner yet (0% now).' : m === 'toLLC' ? 'The current owner first, then the new partners.' : '');
+    const needM = m === 'amend' ? A.mgr || A.powers || A.shares : m !== 'cancel';
+    if (needM && !(en && spc)) o += sec('Managers', (m === 'amend' && A.mgr ? `<div class="grid" style="margin-bottom:12px">${sel('mgrKind', 'What changes', [['replace', 'One manager replaces another'], ['add', 'Adding a manager'], ['remove', 'Removing a manager']])}</div>` : '') + S.ext.map((_, i) => `<div class="person"><div class="top"><h3>Outside manager ${i + 1}</h3><button type="button" class="link del" data-act="delM" data-i="${i}">Remove</button></div><div class="grid">${en ? inp(`ext.${i}.nameEn`, 'Full name (English)') + inp(`ext.${i}.natEn`, 'Nationality (English)') : inp(`ext.${i}.name`, 'Full name (Arabic)', { ar: 1 }) + inp(`ext.${i}.nat`, 'Nationality (Arabic)', { ar: 1, list: 'nats' })}${sel(`ext.${i}.idType`, 'ID type', [['eid', 'Emirates ID'], ['passport', 'Passport']])}${inp(`ext.${i}.id`, S.ext[i].idType === 'passport' ? 'Passport number' : 'Emirates ID number', { ph: S.ext[i].idType === 'passport' ? '' : '784-0000-0000000-0' })}</div></div>`).join('') + '<button type="button" data-act="addM">Add a manager who is not a partner</button>', 'List everyone who will be manager after the letter. For partners, tick the manager box on their card.');
+    if (m === 'amend' && A.fy) o += sec('Financial year', `<div class="grid">${sel('fyStart', 'Year starts on the first day of', L.MONTHS.map((t, i) => [i, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][i]]))}</div>`);
+  }
+  if (m === 'amend') {
+    const T = { name: 'Name and activity', cap: 'Capital', mgr: 'Management', fy: 'Financial year', profit: 'Profit' }, use = { name: A.name || A.act, cap: A.shares, mgr: A.mgr || A.powers || A.shares, fy: A.fy, profit: A.profit || A.shares };
+    const ks = Object.keys(L.ARTS[S.type]).filter(k => use[k]);
+    if (ks.length) o += sec('Article numbers', `<div class="grid">${ks.map(k => inp(`art.${S.type}.${k}`, T[k], { ph: L.ARTS[S.type][k], num: 1 })).join('')}</div>`, 'Check these against the client’s own contract: older contracts number some articles differently. Leave blank to use the number shown.');
+  }
+  $('#form').innerHTML = o;
+  if (fk) { const e = [...document.querySelectorAll('[data-k]')].find(x => x.dataset.k === fk && (fv === null || x.value === fv)); if (e) e.focus({ preventScroll: true }); }
+  show();
+}
+let timer;
+function show() {
+  const { E, W } = L.check(S), sw = E.includes('SWITCH_SPC'), e = E.filter(x => x !== 'SWITCH_SPC'), n = E.length;
+  let m = '';
+  if (sw) m += `<div class="msg bad">Only one partner is left, so this must become a single person company. <button type="button" class="link" data-act="switch">Switch to that letter</button></div>`;
+  if (e.length) m += `<div class="msg bad"><b>${e.length} ${e.length > 1 ? 'things' : 'thing'} to fix</b><ul>${e.slice(0, 5).map(x => `<li>${h(x)}</li>`).join('')}${e.length > 5 ? `<li>and ${e.length - 5} more</li>` : ''}</ul></div>`;
+  if (W.length) m += `<div class="msg warn"><ul>${W.map(x => `<li>${h(x)}</li>`).join('')}</ul></div>`;
+  if (!n) m += '<div class="msg ok">All details are filled in. Read the letter before it is signed.</div>';
+  $('#msgs').innerHTML = m; $('#go').textContent = n ? 'Download draft' : 'Download Word file'; $('#file').textContent = n ? 'Missing details are marked in yellow in the draft.' : L.fileName(S);
+  const p = $('#paper'), t = p.scrollTop, nothing = S.mode === 'amend' && e.includes('Tick at least one change');
+  $('#go').disabled = nothing;
+  if (nothing) p.innerHTML = '<p>Tick a change and the letter appears here.</p>'; else try { p.innerHTML = L.html(L.build(S)); } catch (err) { p.textContent = 'The preview could not be made: ' + err.message; }
+  p.scrollTop = t;
+}
+$('#form').addEventListener('submit', e => e.preventDefault());
+$('#form').addEventListener('input', e => { const k = e.target.dataset.k; if (!k || e.target.type === 'checkbox' || e.target.type === 'radio' || e.target.tagName === 'SELECT') return; set(k, e.target.value); dirty = true; clearTimeout(timer); timer = setTimeout(show, 200); });
+$('#form').addEventListener('change', e => {
+  const t = e.target, k = t.dataset.k; if (!k) return; dirty = true;
+  if (t.type === 'text' || t.type === 'date') { let v = t.value; if (/(^|\.)(id|oId)$/.test(k)) { const pk = k.replace(/\.\w+$/, ''), o = get(pk); if (!(o && o.idType === 'passport')) v = L.fmtId(v); } if (/^(cap|sval)$/.test(k) && L.num(v) > 0) v = L.fmt(L.num(v)); t.value = v; set(k, v); if (k === 'cap') { const w = [['capw', L.arWords], ['capwEn', L.enWords]]; w.forEach(([q, f]) => { const x = document.querySelector(`[data-k="${q}"]`); if (x) x.placeholder = f(L.num(S.cap)); }); } show(); return; }
+  set(k, t.type === 'checkbox' ? t.checked : k === 'owner' ? +t.value : t.value);
+  if (k === 'mode') { if (t.value === 'toLLC') S.type = 'SPC'; if (t.value === 'toSPC' || t.value === 'old' || t.value === 'poa') S.type = 'LLC'; }
+  render();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const i = +b.dataset.i, l = b.dataset.l; dirty = true;
+  ({ addP: () => S.people.push(L.blankPerson()), delP: () => { S.people.splice(i, 1); if (S.owner >= S.people.length) S.owner = S.people.length - 1; else if (S.owner > i) S.owner--; }, addM: () => S.ext.push({ idType: 'eid' }), delM: () => S.ext.splice(i, 1), addG: () => S.poa.agents.push({}), delG: () => S.poa.agents.splice(i, 1), addA: () => S[l].push(''), delA: () => S[l].splice(i, 1),
+    switch: () => { const w = S.people.findIndex(p => L.num(p.after) === 100); S.mode = 'toSPC'; S.owner = Math.max(0, w); if (!S.am.name) S.newName = ''; } }[b.dataset.act] || (() => {}))();
+  render();
+  const add = { addP: `people.${S.people.length - 1}.name`, addM: `ext.${S.ext.length - 1}.name`, addG: `poa.agents.${S.poa.agents.length - 1}.name`, addA: l ? `${l}.${S[l].length - 1}` : '' }[b.dataset.act];
+  if (add) { const x = document.querySelector(`[data-k="${add}"],[data-k="${add}En"]`); if (x) x.focus(); }
+});
+$('#go').addEventListener('click', () => {
+  clearTimeout(timer); show(); const draft = L.check(S).E.length > 0;
+  try { const u = URL.createObjectURL(new Blob([L.docx(L.build(S))], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })), a = document.createElement('a'); a.href = u; a.download = L.fileName(S, draft); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); if (!draft) dirty = false; }
+  catch (err) { $('#msgs').innerHTML = `<div class="msg bad">The file could not be made: ${h(err.message)}</div>`; }
+});
+$('#reset').addEventListener('click', () => { if (dirty && !confirm('Clear everything and start a new letter?')) return; S = fresh(); dirty = false; render(); scrollTo(0, 0); });
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+render();
+</script>
+</body>
+</html>

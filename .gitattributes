@@ -1,0 +1,5 @@
+# Same line endings on every computer, so the built page always matches
+* text=auto eol=lf
+# Word template parts are kept exactly as they are
+src/templates/** -text
+index.html -text linguist-generated -diff

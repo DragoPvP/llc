@@ -1,0 +1,29 @@
+# Client letters and lists must never be committed
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+*.rtf
+*.odt
+*.pdf
+*.xls
+*.xlsx
+*.csv
+*.zip
+*.jpg
+*.jpeg
+*.png
+~$*
+samples/
+
+# Tools and system files
+node_modules/
+.env*
+.claude/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
